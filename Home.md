@@ -8,10 +8,10 @@ Arquitectura del Sistema :  <br/>
 LENGUAJE: Python  <br/>
 BASE DE DATOS : Postgresql      bases de datos relacional<br/>
 INTERFACE : Customtkinter . Biblioteca de interfaz de usuario para Python que se basa en Tkinter y proporciona widgets completamente personalizables.<br/>
-BASE DE DATOS :  <br/>
-Nombre: VENTAS
-Tablas:
-clientes:
+<br/>
+BASE DE DATOS :   VENTAS<br/>
+Tablas:<br/>
+clientes
 
     id_cliente integer NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
     apellido character varying(40) COLLATE pg_catalog."default" NOT NULL,
@@ -23,7 +23,7 @@ clientes:
     CONSTRAINT clientes_documento_key UNIQUE (documento),
     CONSTRAINT clientes_email_key UNIQUE (email)
 
-productos:
+productos
 
     id_producto integer NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
     marca character varying(40) COLLATE pg_catalog."default" NOT NULL,
@@ -32,7 +32,7 @@ productos:
     stock numeric(6,0) NOT NULL,
     CONSTRAINT productos_pkey PRIMARY KEY (id_producto)
 
-usuarios:
+usuarios
 
     id_usuario integer NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
     apellido character varying(40) COLLATE pg_catalog."default" NOT NULL,
@@ -43,7 +43,7 @@ usuarios:
     CONSTRAINT usuarios_pkey PRIMARY KEY (id_usuario),
     CONSTRAINT usuarios_documento_key UNIQUE (documento)
 
-ventas:
+ventas
 
     id_venta integer NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
     fecha_alta date,
@@ -62,7 +62,7 @@ ventas:
         ON UPDATE NO ACTION
     
 
-ventas_items:
+ventas_items
 
     id_venta_item integer NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
     id_venta integer,
@@ -81,10 +81,15 @@ ventas_items:
 
 
 MODULOS :  <br/>
-1.Gestion de Productos  <br/>
+1.Gestión de Productos  <br/>
+  En este módulo se accede a la actualización de la mercadería. Permite agregar nuevos productos, eliminar o actualizar los datos de los ya existentes. <br/>
+
 2.Gestión de Usuarios  <br/>
+En este módulo se accede a la actualización de usuarios. Se accede a agregar , eliminar o actualizar los datos de los ya existentes.<br/>
 3.Gestión de Clientes  <br/>
+En este módulo se accede a la actualización de la tabla clientes. Se accede a agregar , eliminar o actualizar los datos de los ya existentes.<br/>
 4.Facturación <br/>
+En este módulo se registra la operatoria de la venta. 
 
 
 
